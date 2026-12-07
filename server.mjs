@@ -54,6 +54,12 @@ const server=http.createServer(async(req,res)=>{
       res.writeHead(200,{'Content-Type':'application/zip','Content-Length':fs.statSync(file).size,'Content-Disposition':'attachment; filename="'+name+'"','X-Content-Type-Options':'nosniff'});
       const stream=fs.createReadStream(file);stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);return;
     }
+    const readiumSample=/^\/readium\/(moby-dick|the-waste-land)\.lcpl$/.exec(req.url);
+    if(req.method==='GET'&&readiumSample){
+      const file=readiumSample[1]+'.lcpl';
+      res.setHeader('Content-Disposition','attachment; filename="'+file+'"');
+      return send(200,fs.readFileSync(path.join(root,'native-test',file)),'application/vnd.readium.lcp.license.v1.0+json');
+    }
     if(req.method==='GET' && req.url==='/windows-linux-reader-test.zip'){
       res.setHeader('Content-Disposition','attachment; filename="windows-linux-reader-test.zip"');
       return send(200,fs.readFileSync(path.join(root,'native-test','windows-linux-reader-test.zip')),'application/zip');
