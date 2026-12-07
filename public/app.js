@@ -19,7 +19,10 @@ async function browserKey(){return b64(await subtle.exportKey('spki',(await keys
 function notice(msg){$('#notice').textContent=msg;clearTimeout(clearNotice);clearNotice=setTimeout(()=>$('#notice').textContent='',7000)}
 async function download(name){
   const mode=$('#mode').value;
-  const spki=mode==='desktop'?undefined:mode==='browser'?await browserKey():$('#spki').value.trim();
+  const publicKeyFile=mode==='desktop'?$('#viewer-key').files[0]:undefined;
+  if(publicKeyFile?.size>1500)throw Error('Choose the public key text file exported by the viewer.');
+  const spki=mode==='desktop'?(await publicKeyFile?.text())?.trim():mode==='browser'?await browserKey():$('#spki').value.trim();
+  if(publicKeyFile&&!spki)throw Error('The viewer public key file is empty.');
   if(mode!=='desktop'&&!spki)throw Error('Paste the public key from your local helper in device settings.');
   const request={spki,name,desktop:mode==='desktop',term:$('#term').value};
   let pkg, browserBound=mode==='browser';
@@ -48,7 +51,10 @@ function catalogue(){
   }$('#count').textContent=count+' samples · '+$('#list').childElementCount+' formats';
 }
 $('#search').oninput=catalogue;$('#group').onchange=catalogue;catalogue();
-$('#mode').onchange=()=>$('#tpm').hidden=['browser','desktop'].includes($('#mode').value);
+$('#mode').onchange=()=>{
+  $('#tpm').hidden=['browser','desktop'].includes($('#mode').value);
+  $('#desktop-key').hidden=$('#mode').value!=='desktop';
+};
 let currentURL,timer,sequence=0;
 function reset(){sequence++;clearTimeout(timer);$('#preview').replaceChildren();if(currentURL)URL.revokeObjectURL(currentURL);currentURL=null;$('#result').hidden=true}
 $('#close').onclick=reset;
