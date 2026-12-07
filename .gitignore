@@ -1,0 +1,4 @@
+.local-state/
+releases/
+.env*
+.DS_Store

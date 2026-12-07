@@ -1,0 +1,23 @@
+FIELDWORK · WINDOWS AND LINUX NATIVE READER TEST
+
+1. Extract the ZIP. Choose any Windows or Linux reader that supports importing
+   production Readium LCP licences (.lcpl) for EPUB books.
+2. Right-click moby-dick.lcpl and choose Open with, or use the reader's Open or
+   Import command. Stay online for the first open. If you need a compatible reader,
+   Thorium is one free option for both platforms: https://thorium.edrlab.org/en/
+3. For a first-time reader test, enter a wrong passphrase first. Confirm that the
+   book stays locked. Then enter the official demo passphrase: edrlab rocks
+4. Open a chapter. Import the-waste-land.lcpl the same way and open a page.
+   Your reader may remember the passphrase, so a second prompt is optional.
+5. Send the identical .lcpl to the other tester. They should also be able to read
+   with the published passphrase. This demonstrates portability and DRM reader
+   compatibility, not hardware restriction. Report OS, reader name and version, title,
+   whether the wrong passphrase was rejected, and whether the content rendered.
+
+These are EDRLab's public EPUB demo licences. No portal, Node.js, Microsoft
+account or custom opener is required. They do not open the portal's .fieldpack
+files. The viewer may cache the protected publication. The public samples are
+independent of the portal's three-year and 60-second licence settings.
+
+Official test fixture source and permissions:
+https://www.edrlab.org/readium-lcp/testing-readium-lcp-compliant-devices/

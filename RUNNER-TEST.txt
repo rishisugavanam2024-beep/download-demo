@@ -1,0 +1,34 @@
+FIELDWORK VIEWER — DESKTOP DEMO
+Extract the viewer ZIP for your OS, launch Fieldwork Viewer and choose a sample.
+Click Download and view. Save the encrypted .fieldpack. Use Open package to reopen it.
+Download a fresh package inside the app. A previous browser or training download
+belongs to a different key. For a short expiry test select 60 seconds.
+
+First launch automatically starts a private demo issuer on this computer for
+the bundled synthetic samples. No portal setup, Node.js or DRM subscription
+is needed for the packaged app. Each machine generates its own demo issuer.
+A licence from another issuer may show "Licence signature rejected".
+
+For a same-issuer, two-machine test, both testers must use the same reachable
+issuer. Under Portal connection enter your organisation's HTTPS portal address,
+or use http://127.0.0.1:8764 with an authorised SSH tunnel from each machine:
+ssh -N -L 8764:127.0.0.1:8764 user@issuer-host
+For HTTPS proxy to the loopback service with upstream Host 127.0.0.1:8764.
+On the issuer host start the demo using Node 22+ and node server.mjs. Do not
+distribute its .local-state directory. Return to the bundled samples by entering
+demo as the issuer address. Cross-device denial does not prevent an authorised
+user from capturing a displayed preview. This prototype does not authenticate
+end users; limit the issuer to the intended test group.
+
+Requires a desktop key store: macOS Keychain, Windows DPAPI, or an unlocked
+Linux Secret Service/KWallet. The keys are software keys, not hardware attestation.
+Unsigned prototype builds may trigger OS trust prompts. Do not distribute these
+as production releases. ZIP builds use the Open package button where the OS has
+not registered the file association. iOS, Android and ChromeOS are not tested.
+
+The runner requests an encrypted display version of a sample. Office and arrays
+have text/data previews, archives list entries, PDFs show the bundled single
+page, and CAD shows a 2D projection of the sample geometry. These are previews, not editors.
+The app does not deliberately save decrypted previews to disk. There is no
+guarantee against screenshots, OS paging or extraction by local administrators.
+The demo issuer allows anyone with access to request their own licensed copy.

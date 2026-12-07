@@ -1,0 +1,4 @@
+Tidal Basin
+Tidal Basin survey
+Synthetic hourly readings
+Mean reading: 12.94

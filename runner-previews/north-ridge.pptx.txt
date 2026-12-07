@@ -1,0 +1,4 @@
+North Ridge
+North Ridge survey
+Synthetic hourly readings
+Mean reading: 12.61
