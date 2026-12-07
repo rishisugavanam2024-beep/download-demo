@@ -102,7 +102,7 @@ const server=http.createServer(async(req,res)=>{
         try { body.spki=fs.readFileSync(publicKey,'utf8').trim(); }
         catch(error){
           if(error.code!=='ENOENT')throw error;
-          return send(409,{error:'Open Fieldwork Viewer once to enable downloads, then try again.'});
+          return send(409,{code:'VIEWER_NOT_REGISTERED',error:'Fieldwork Viewer has no registered key.'});
         }
       }
       recipient(body.spki);

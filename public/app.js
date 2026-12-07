@@ -5,7 +5,7 @@ const decode=b=>new TextDecoder().decode(b);
 const groups={Images:'jpg jpeg png gif bmp tif tiff webp svg',Documents:'pdf docx pptx txt html',Data:'csv json xml npy npz xlsx log zip',Media:'wav mp3 flac mp4 avi mkv','CAD and 3D':'obj stl dxf'};
 async function post(url,body){
   const reply=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const obj=await reply.json();if(!reply.ok)throw Error(obj.error);return obj;
+  const obj=await reply.json();if(!reply.ok)throw Object.assign(new Error(obj.error),{code:obj.code});return obj;
 }
 async function profile(){
   const db=await new Promise((yes,no)=>{const r=indexedDB.open('fieldwork-profile',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)});
@@ -21,9 +21,17 @@ async function download(name){
   const mode=$('#mode').value;
   const spki=mode==='desktop'?undefined:mode==='browser'?await browserKey():$('#spki').value.trim();
   if(mode!=='desktop'&&!spki)throw Error('Paste the public key from your local helper in device settings.');
-  const pkg=await post('/issue',{spki,name,desktop:$('#mode').value==='desktop',term:$('#term').value});
+  const request={spki,name,desktop:mode==='desktop',term:$('#term').value};
+  let pkg, browserBound=mode==='browser';
+  try{
+    pkg=await post('/issue',request);
+  }catch(error){
+    if(mode!=='desktop'||error.code!=='VIEWER_NOT_REGISTERED')throw error;
+    pkg=await post('/issue',{...request,desktop:false,spki:await browserKey()});
+    browserBound=true;
+  }
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(pkg)],{type:'application/octet-stream'}));a.download=name+'.fieldpack';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),10000);notice('Downloaded '+a.download);
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);notice(browserBound?'Downloaded '+a.download+'. Open it in this browser using Choose package.':'Downloaded '+a.download);
 }
 const files=(await (await fetch('/catalogue')).json()).files;
 for(const g of Object.keys(groups))$('#group').add(new Option(g));
